@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>expense tra</title>
+    <style>
+        body{
+            font-family: 'Arial', sans-serif;
+        }
+        #main{
+            max-width: 450px;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid orange;
+            border-radius: 24px;
+        }
+        #main-tab{
+            display: flex;
+            padding: 30px;
+            justify-content: space-between;
+        }
+        #nav{
+            width: 30px;
+            height: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        #search{
+            cursor: pointer;
+        }
+        .bar{
+            width: 100%;
+            height: 3px;
+            background-color: #555;
+            transition: all 0.3s ease-in-out;
+        }
+        #form{
+            display: none;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            margin: 20px;
+        }
+        #savebutton{
+            background-color: orange;
+            border: none;
+        }
+        #app-name{
+            text-align: center;
+            font-weight: bold;
+        }
+        #amount-tab{
+            display: flex;
+            text-align: center;
+            justify-content: space-around;
+            align-items: center;
+            border-radius: 10px;
+            margin: 10px 5%;
+            padding: 10px;
+            background-color: orange;
+            height: 70px;
+        }
+        #amount-tab section{
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+        #amount-tab p{
+            font-size: 18px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .divider{
+            width: 2px;
+            height: 70%;
+            background-color: white;
+        }
+        #overview,
+        #expenses{
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            font-weight: bold;
+            color: #333;
+            justify-content: space-between;
+            padding: 10px;
+        }
+        .expense-headers{
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 10px 0;
+        }
+        #overview{
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .overview-content{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #date-screen, #expense-screen{
+            font-weight: bold;
+        }
+        #overview #date{
+            font-weight: bold;
+        }
+        #overview #expense{
+            color: #555;
+        }
+        #expenses{
+            padding-top: 20px;
+            padding-bottom: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        #expense-input{
+            display: none;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            margin: 20px auto;
+            width: 80%;
+        }
+        #expenses-amount{
+            padding: 10px;
+        }
+        #expense-name{
+            border: none;
+            background-color: aliceblue;
+            height: 30px;
+            border-radius: 10px;
+        }
+        #expensess-amount{
+            border: none;
+            background-color: aliceblue;
+            height: 30px;
+            border-radius: 10px;
+        }
+        #expenses-screen{
+            width: 100%;
+        }
+        #expenses-screen div{
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 5px;
+        }
+        #expenses-screen div p{
+             font-size: 16px;
+             margin: 0;
+        }
+        #add-container{
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: -25px;
+            position: relative;
+            z-index: 10;
+            cursor: pointer;
+        }
+        #add {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            background-color: orange; 
+            border-radius: 50%; 
+            width: 50px; 
+            height: 50px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+        }
+        h2{
+            color: orange;
+        }
+        .fa-plus {
+            color: white; 
+            font-size: 24px;
+        }
+        #bottom{
+            height: 50px;
+            border-top-left-radius: 0px;
+            border-top-right-radius: 0px;
+            border-bottom-right-radius: 24px;
+            border-bottom-left-radius: 24px;
+            box-shadow: 0 0 10px #555;
+        }
+        @media screen and (min-width: 600px) {
+            #main{
+                max-width: 600px;
+            }
+            #amount-tab{
+                padding: 20px;
+            }
+        }
+        @media screen and (min-width: 900px) {
+            #main{
+                max-width: 800px;
+            }
+            #main-tab,
+            #amount-tab{
+                padding: 40px;
+            }
+            .fa-plus{
+                font-size: 32px;
+            }
+        }
+        @media screen and(min-width: 1200px) {
+            #main{
+                max-width: 1000px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id = "main">
+        <section id="main-tab">
+            <section id="nav">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </section>
+
+            <section id="form" class="hidden">
+                <h2>Enter your details</h2>
+                <label for="user-name">Name: </label>
+                <input type="text" id="user-name" name="user-name">
+                <label for="income">monthly income</label>
+                <input type="number" id="monthly-income" name="income">
+                <button id="savebutton">save</button>
+            </section>
+
+            <section id="search">
+                <i class="fa-solid fa-search"></i>
+            </section>
+            <p id="hi">hello there</p>
+        </section>
+
+    <section id="app-name">MY EXPENSE TRACKER</section>
+
+<section id="amount-tab">
+    <section id="expese">
+        expense
+        <p id="expense-amount">0</p>
+    </section>
+    <div class="divider"></div>
+
+    <section id="income">
+        income
+        <p id="income-amount">0</p>
+    </section>
+    <div class="divider"></div>
+
+    <section id="balance">
+        balance
+        <p id="balance-amount">0</p>
+    </section>
+</section>
+
+<section id="overview">
+    <section class="overview-content">
+        <div id="date-display"></div>
+        <div id="expense-total">
+            Daily expenses: <span id="expense-screen"></span>
+        </div>
+    </section>
+</section>
+
+<section id="expenses">
+    <div class="expense-headers">
+        <section id="name">expense</section>
+        <section id="amount">amount</section>
+    </div>
+    <section id="expenses-screen"></section>
+</section>
+
+
+
+<section id="expense-input" class="hidden">
+    <div id="expenses-name">
+        <label for="expense name">expense name:</label>
+        <input type="text" id="expense-name" placeholder="expense name">
+    </div>
+    
+    <div id="expenses-amount">
+        <label for="expense-amount">expense amount:</label>
+        <input type="number" id="expensess-amount" placeholder="expense amount">
+    </div>
+
+    <div id="expense-button">
+        <input type="button" id="save-expense-button" value="save expense">
+    </div>
+    
+</section>
+
+<section id="add-container">
+    <section id="add">
+        <i class="fa-solid fa-plus"></i>
+    </section>
+</section>
+        
+        <section id="bottom"></section>
+        <script src="index.js"></script>
+    </div>
+</body>
+</html>
